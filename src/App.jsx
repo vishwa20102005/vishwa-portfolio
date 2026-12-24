@@ -7,6 +7,7 @@ import horizonWebDevCert from './assets/horizon-web-dev-internship-cert.png'
 const GH = 'https://github.com/vishwa20102005'
 
 const projects = [
+  { name: 'Twiggy Genie', tag: 'Hackathon Round 2', color: 'from-amber-400 to-orange-600', desc: 'Multilingual food-ordering AI agent over MCP — order from any AI assistant in English, Hindi, Tamil, Telugu or Kannada. Genie Guard enforces diet, allergen and budget safety in code, with voice ordering, live tracking and 39/40 eval success with 0 safety violations.', stack: ['Next.js', 'TypeScript', 'MCP', 'AI Agent'], live: 'https://twiggy-genie-eight-theta.vercel.app', gh: `${GH}/twiggy-genie` },
   { name: 'JobRadar AI', tag: 'Live Product', color: 'from-cyan-400 to-blue-600', desc: 'Personalized job discovery platform with explainable matching, email verification, timezone-aware daily digests and a PWA install experience. Deployed free on Netlify with Supabase + Brevo email pipeline.', stack: ['Next.js', 'TypeScript', 'Supabase', 'PWA'], live: 'https://jobradarai-india.netlify.app', gh: null },
   { name: 'AI Employee Onboarding Copilot', tag: 'Enterprise AI', color: 'from-sky-400 to-indigo-700', desc: 'RAG-powered onboarding assistant with skill-gap analysis, learning recommendations and mentor matching for new employees.', stack: ['FastAPI', 'Streamlit', 'RAG', 'Python'], gh: `${GH}/employee-onboarding-project` },
   { name: 'AI Code Explainer', tag: 'LLM Tool', color: 'from-pink-400 to-rose-700', desc: 'Paste any code and get a human-readable breakdown powered by an LLM — built to cut debugging and onboarding time for multi-language snippets.', stack: ['Python', 'Streamlit', 'Gemini'], gh: `${GH}/AI-code-explain` },
@@ -106,7 +107,7 @@ export default function App() {
           </div>
         </section>
         <Reveal><section className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-20">
-          {[['2', 'Microsoft Azure certs'], ['3', 'Featured projects'], ['2', 'Internships'], ['2027', 'Graduating batch']].map(([n, l]) => (
+          {[['2', 'Microsoft Azure certs'], ['4', 'Featured projects'], ['2', 'Internships'], ['2027', 'Graduating batch']].map(([n, l]) => (
             <div key={l} className="glass-card rounded-3xl p-6 text-center"><div className="font-heading text-4xl font-bold text-cyan-300">{n}</div><div className="text-slate-400 text-sm mt-1">{l}</div></div>
           ))}
         </section></Reveal>
