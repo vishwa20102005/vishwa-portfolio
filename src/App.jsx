@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react'
+import azureAiFundamentalsCert from './assets/azure-ai-fundamentals-cert.svg'
+import tcsCodevitaCert from './assets/tcs-codevita-cert.svg'
+import horizonInternshipCert from './assets/horizon-internship-cert.png'
+import horizonWebDevCert from './assets/horizon-web-dev-internship-cert.png'
 
 const GH = 'https://github.com/vishwa20102005'
 
 const projects = [
   { name: 'JobRadar AI', tag: 'Live Product', color: 'from-cyan-400 to-blue-600', desc: 'Personalized job discovery platform with explainable matching, email verification, timezone-aware daily digests and a PWA install experience. Deployed free on Netlify with Supabase + Brevo email pipeline.', stack: ['Next.js', 'TypeScript', 'Supabase', 'PWA'], live: 'https://jobradarai-india.netlify.app', gh: null },
-  { name: 'CareerPilot AI', tag: 'AI Platform', color: 'from-violet-400 to-purple-700', desc: 'Job application & resume automation: PDF/DOCX resume parsing, transparent 4-factor hybrid matching engine, AI cover letters, Kanban tracker and STAR interview coach.', stack: ['FastAPI', 'React', 'Gemini', 'scikit-learn'], gh: `${GH}/ai-job-automation` },
-  { name: 'VitalScan AI', tag: 'Health AI', color: 'from-emerald-400 to-teal-700', desc: 'Medical report analyzer — upload a lab PDF and get a patient-friendly summary, disease-risk categorization, lifestyle recommendations and a downloadable PDF report.', stack: ['FastAPI', 'React', 'Gemini API', 'SQLite'], gh: `${GH}/ai-medical-report-analysis` },
-  { name: 'AURA NOIR E-Commerce', tag: 'Full-Stack', color: 'from-amber-400 to-orange-700', desc: 'Luxury e-commerce monorepo: 3D storefront, cart/wishlist, multi-step checkout, Razorpay payments, OTP auth, RBAC admin and real-time telemetry.', stack: ['React', 'TypeScript', 'Express', 'MongoDB'], gh: `${GH}/ecommerce-monorepo` },
   { name: 'AI Employee Onboarding Copilot', tag: 'Enterprise AI', color: 'from-sky-400 to-indigo-700', desc: 'RAG-powered onboarding assistant with skill-gap analysis, learning recommendations and mentor matching for new employees.', stack: ['FastAPI', 'Streamlit', 'RAG', 'Python'], gh: `${GH}/employee-onboarding-project` },
   { name: 'AI Code Explainer', tag: 'LLM Tool', color: 'from-pink-400 to-rose-700', desc: 'Paste any code and get a human-readable breakdown powered by an LLM — built to cut debugging and onboarding time for multi-language snippets.', stack: ['Python', 'Streamlit', 'Gemini'], gh: `${GH}/AI-code-explain` },
-  { name: 'Temple Management Web App', tag: 'Production App', color: 'from-yellow-400 to-amber-700', desc: 'Production web app for temple operations: devotee auth, family management, donations, hall & pooja bookings, Razorpay payments and PDF receipts.', stack: ['Node.js', 'Express', 'Razorpay', 'Docker'], gh: `${GH}/Temple_Web_App` },
-  { name: 'FocusTask', tag: 'Web App', color: 'from-lime-400 to-green-700', desc: 'Modern to-do app with localStorage persistence, priorities, categories, live search, drag-and-drop reordering and dark/light themes.', stack: ['JavaScript', 'HTML', 'CSS'], gh: `${GH}/ToDo` },
-  { name: 'Library Management System', tag: 'Backend', color: 'from-slate-400 to-slate-700', desc: 'Library backend service with database schema and REST server for book/member management.', stack: ['Node.js', 'JavaScript', 'SQL'], gh: `${GH}/Library-Management-System` },
+]
+
+const certifications = [
+  { title: 'Microsoft Certified: Azure AI Engineer Associate', issuer: 'Microsoft · Exam AI-102', badge: 'AI-102', detail: 'Specialized cloud AI engineering credential.', link: 'https://learn.microsoft.com/api/credentials/share/en-us/VishwaV-6716/408D21416B466FC9?sharingId=5B3284AA9185DB6', linkLabel: 'Verify credential ↗' },
+  { title: 'Microsoft Certified: Azure AI Fundamentals', issuer: 'Microsoft · Exam AI-900', badge: 'AI-900', detail: 'Issued April 10, 2026 · Verification code MqV5-s4wW', image: azureAiFundamentalsCert, link: 'https://verify.certiport.com', linkLabel: 'Verify on Certiport ↗' },
+  { title: 'TCS CodeVita Season XII Rank Certificate', issuer: 'Tata Consultancy Services (TCS)', badge: 'Rank 6557', detail: 'Secured Global Rank 6557 in TCS CodeVita Season 12.', image: tcsCodevitaCert },
+  { title: 'Horizon Intern: Certificate of Internship', issuer: 'Horizon Intern', badge: 'Internship', detail: '5-week Web Development internship, Aug – Sep 2026 · Verification ID HI-CERT-2026-7884', image: horizonInternshipCert },
+  { title: 'Horizon Intern: Web Development Internship Certificate', issuer: 'Horizon Intern', badge: 'Web Dev', detail: 'Web Development Intern, Aug – Sep 2026.', image: horizonWebDevCert },
+  { title: 'NPTEL Cloud Computing', issuer: 'NPTEL', badge: 'NPTEL', detail: 'Cloud Computing certification (as listed on résumé).' },
 ]
 
 const skills = [
@@ -53,7 +60,7 @@ function Reveal({ children, className = '' }) {
 export default function App() {
   const role = useTypewriter(roles)
   const [menu, setMenu] = useState(false)
-  const nav = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Journey', '#journey'], ['Contact', '#contact']]
+  const nav = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Certifications', '#certifications'], ['Journey', '#journey'], ['Contact', '#contact']]
   return (
     <div className="min-h-screen bg-[#050714] text-slate-100 overflow-x-hidden">
       <div className="fixed inset-0 pointer-events-none" aria-hidden="true">
@@ -99,7 +106,7 @@ export default function App() {
           </div>
         </section>
         <Reveal><section className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-20">
-          {[['2', 'Microsoft Azure certs'], ['9+', 'Projects built'], ['2', 'Internships'], ['2027', 'Graduating batch']].map(([n, l]) => (
+          {[['2', 'Microsoft Azure certs'], ['3', 'Featured projects'], ['2', 'Internships'], ['2027', 'Graduating batch']].map(([n, l]) => (
             <div key={l} className="glass-card rounded-3xl p-6 text-center"><div className="font-heading text-4xl font-bold text-cyan-300">{n}</div><div className="text-slate-400 text-sm mt-1">{l}</div></div>
           ))}
         </section></Reveal>
@@ -143,6 +150,31 @@ export default function App() {
                     {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="bg-emerald-500 text-slate-950 font-semibold text-sm px-4 py-2 rounded-full hover:bg-emerald-400 transition">● Live Demo</a>}
                     {p.gh && <a href={p.gh} target="_blank" rel="noreferrer" className="border border-white/25 font-semibold text-sm px-4 py-2 rounded-full hover:bg-white/10 transition">GitHub ↗</a>}
                   </div>
+                </div>
+              </article></Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section id="certifications" className="py-14 scroll-mt-24">
+          <Reveal>
+            <h2 className="font-heading text-4xl font-bold">Certifications & <span className="text-cyan-400">Credentials</span></h2>
+            <p className="text-slate-400 mt-3 text-lg">Verified credentials from my old portfolio — click a certificate to view it full size.</p>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-9">
+            {certifications.map((c) => (
+              <Reveal key={c.title}><article className="glass-card rounded-3xl overflow-hidden h-full flex flex-col hover:-translate-y-2 transition-transform duration-300">
+                {c.image ? (
+                  <a href={c.image} target="_blank" rel="noreferrer"><img src={c.image} alt={c.title} className="w-full h-44 object-cover object-top bg-white" loading="lazy" /></a>
+                ) : (
+                  <div className="h-44 bg-gradient-to-br from-cyan-500 to-violet-700 relative"><span className="absolute inset-0 flex items-center justify-center font-heading text-4xl font-bold text-white/90">{c.badge}</span></div>
+                )}
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-xs font-bold text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 rounded-full px-2.5 py-1 self-start">{c.badge}</span>
+                  <h3 className="font-heading font-bold text-lg mt-3">{c.title}</h3>
+                  <p className="text-slate-400 text-sm mt-1">{c.issuer}</p>
+                  <p className="text-slate-400 mt-2.5 leading-relaxed flex-1">{c.detail}</p>
+                  {c.link && <a href={c.link} target="_blank" rel="noreferrer" className="mt-4 text-cyan-300 font-semibold text-sm hover:text-cyan-200">{c.linkLabel}</a>}
                 </div>
               </article></Reveal>
             ))}
