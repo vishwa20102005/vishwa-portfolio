@@ -4,6 +4,22 @@ import { ExternalLink, BookOpen, Layers, Cpu, Award, Eye } from 'lucide-react';
 export default function Projects() {
   const projects = [
     {
+      id: 'jobradar-ai',
+      title: 'JobRadar AI',
+      tagline: 'Job matching and application tracking',
+      category: 'Independent Project',
+      liveUrl: 'https://jobradarai-india.netlify.app/',
+      tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
+      summary:
+        'Job seekers can compare openings against their skills, see why a role matches, and track applications in one place.',
+      highlights: [
+        'Brings job listings from Arbeitnow and Jobicy into one search.',
+        'Explains the factors behind each match score.',
+        'Keeps resumes in private storage linked to each user account.',
+      ],
+      color: 'from-emerald-500 to-cyan-600',
+    },
+    {
       id: 'ai-code-explainer',
       title: 'AI Code Explainer & Analysis Tool',
       tagline: 'Interactive LLM Web Tool for Syntax Parsing & Logic Dissection',
@@ -69,7 +85,7 @@ export default function Projects() {
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((proj) => (
             <div
               key={proj.id}
@@ -116,6 +132,16 @@ export default function Projects() {
               </div>
 
               <div>
+                {proj.liveUrl && (
+                  <a
+                    href={proj.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 mb-4 text-sm font-semibold text-slate-950 hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                  >
+                    Open {proj.title} <ExternalLink size={16} aria-hidden="true" />
+                  </a>
+                )}
                 {/* Tech Tags */}
                 <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10 mb-2">
                   {proj.tags.map((t, idx) => (
